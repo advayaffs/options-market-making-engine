@@ -45,12 +45,11 @@ Attribution components reconcile before display rounding. Ending positions are m
 
 The surface and order flow are synthetic. There is no real bid/ask calibration or exchange execution, and model assumptions can materially affect profitability. Next steps: finite-difference Greek checks, realistic volatility surfaces, hedge-band sensitivity and liquidation-cost analysis.
 
-## Requirements and files
+## Files
 
 Python 3.9+; no third-party dependencies are required.
 
-- `options_market_maker.py` — original project implementation.
-- `requirements.txt` — dependency notes.
-- `results/` — outputs from the example run, including [terminal output](results/example_run.txt).
+- `options_market_maker.py`: the full implementation.
+- `session.csv`, `example_run.txt`: output from the seed 7 run.
 
-The example was rerun using the bundled source. This is a research/educational project; it is not a production system.
+This is a research and learning project, not a production system.
