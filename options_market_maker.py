@@ -94,7 +94,12 @@ def attribute_move(pnl, inventory, shares, old, new, spot_change):
                                              - delta - gamma - vega - theta)
 
 
-def simulate(seed, hedge_band, writer=None):
+COMPONENTS = ('Quote edge', 'Delta', 'Gamma', 'Vega', 'Theta',
+              'Repricing residual', 'Trading costs')
+
+
+def simulate(seed, hedge_band, writer=None, verbose=True, informed_share=0.20):
+    """Run one five-day session and return a summary dictionary."""
     rng = random.Random(seed)
     chain = [Option(k, days, kind) for k in (95, 100, 105)
              for days in (10, 30) for kind in ('call', 'put')]
@@ -113,7 +118,7 @@ def simulate(seed, hedge_band, writer=None):
         # Some customers have directional information about the upcoming move.
         # The maker only sees the order and its own current quotes.
         shock = rng.gauss(0, 1)
-        informed = rng.random() < 0.20
+        informed = rng.random() < informed_share
         customer_buys = shock * mark.delta > 0 if informed else rng.random() < 0.5
         tolerance = rng.expovariate(1 / (0.06 + 0.015 * mark.price))
         quantity, fill = 0, None
@@ -157,12 +162,14 @@ def simulate(seed, hedge_band, writer=None):
                              shares, next_spot, option_value, cash, equity])
         spot, marks = next_spot, next_marks
 
-    print(f'Seed {seed} | {fills} option fills | {hedges} stock hedges')
-    for label in ('Quote edge', 'Delta', 'Gamma', 'Vega', 'Theta',
-                  'Repricing residual', 'Trading costs'):
-        print(f'{label:20} {pnl[label]:+10.2f}')
-    print(f'Ending marked P&L    {equity:+10.2f}')
-    print(f'Maximum drawdown     {drawdown:10.2f}')
+    summary = dict(pnl, equity=equity, drawdown=drawdown, fills=fills, hedges=hedges)
+    if verbose:
+        print(f'Seed {seed} | {fills} option fills | {hedges} stock hedges')
+        for label in COMPONENTS:
+            print(f'{label:20} {pnl[label]:+10.2f}')
+        print(f'Ending marked P&L    {equity:+10.2f}')
+        print(f'Maximum drawdown     {drawdown:10.2f}')
+    return summary
 
 
 def main():

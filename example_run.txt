@@ -1,4 +1,4 @@
-Command: python options_market_maker.py --csv results/session.csv
+Command: python options_market_maker.py --csv session.csv
 
 Seed 7 | 209 option fills | 183 stock hedges
 Quote edge             +1303.48

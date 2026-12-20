@@ -1,0 +1,20 @@
+300 five-day sessions per row, dollars
+
+Hedge band  Mean P&L    SE  Std dev    Worst  Drawdown  Hedges    Costs
+         0    1085.5  15.4    266.3   -263.9     138.1     363   -250.5
+         5    1087.5  15.4    266.3   -269.0     138.0     259   -248.3
+        15    1088.5  15.4    266.4   -293.4     138.0     196   -243.4
+        50    1057.3  15.7    271.6   -271.0     143.1     107   -221.7
+       150     994.6  19.0    329.2   -171.6     191.7      21   -175.4
+     never     988.3  66.2   1147.1  -2796.0    1149.5       0   -138.1
+
+Average P&L attribution, hedge band 15, by share of informed customers
+Component                  0%      20%      50%
+Quote edge             1326.5   1331.1   1325.7
+Delta                    -0.5     -4.1    -12.2
+Gamma                     7.4      5.2     12.6
+Vega                      1.2      3.5    -14.1
+Theta                    -6.0     -3.6    -12.8
+Repricing residual       -0.8     -0.2     -1.0
+Trading costs          -241.9   -243.4   -241.9
+Ending P&L             1085.8   1088.5   1056.2
